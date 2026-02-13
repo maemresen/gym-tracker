@@ -1,0 +1,270 @@
+# Implementation Plan: Gym Tracker App
+
+## Overview
+
+Incremental implementation of a local-first PWA gym tracker using React, TypeScript, Vite, Dexie.js, and fast-check. Tasks are ordered so each step builds on the previous, with property tests validating correctness alongside implementation.
+
+## Tasks
+
+- [x] 1. Project scaffolding and core types
+  - [x] 1.1 Initialize Vite + React + TypeScript project with Vitest and fast-check dependencies
+    - Run `npm create vite@latest` with React-TS template
+    - Install: `dexie`, `fast-check`, `vitest`, `@testing-library/react`, `@testing-library/jest-dom`, `jsdom`, `uuid`, `react-router-dom`
+    - Configure `vitest.config.ts` with `environment: 'jsdom'`
+    - _Requirements: N/A (setup)_
+  - [x] 1.2 Create domain type definitions in `src/models/types.ts`
+    - Define interfaces: WorkoutDay, Exercise, ExerciseDayAssociation, WorkoutLog, WorkoutSet, SetInput, WorkoutLogFilter
+    - _Requirements: 1.1, 2.1, 3.1, 4.1_
+  - [x] 1.3 Create export schema types in `src/models/export-schema.ts`
+    - Define ExportData, ImportResult, ValidationResult interfaces
+    - Define SCHEMA_VERSION constant
+    - _Requirements: 9.2, 10.2_
+  - [x] 1.4 Create input validation functions in `src/models/validation.ts`
+    - Implement `validateSetInput(weight, reps)`: rejects zero, negative, NaN, non-numeric
+    - Implement `validateWorkoutDayName(name)`: rejects empty/whitespace-only
+    - Implement `validateExerciseName(name)`: rejects empty/whitespace-only
+    - Duplicate workout day name validation on both create and rename
+    - _Requirements: 4.8, 4.9, 1.1, 1.3, 1.6_
+  - [ ]* 1.5 Write property test for input validation
+    - **Property 14: Input validation rejects non-positive numbers**
+    - **Validates: Requirements 4.9**
+  - [x] 1.6 Create shared test helpers in `src/__tests__/helpers/arbitraries.ts`
+    - Define fast-check arbitraries: arbWorkoutDay, arbExercise, arbWorkoutSet, arbExportData, arbInvalidExportData
+    - _Requirements: N/A (test infrastructure)_
+
+- [x] 2. Storage layer
+  - [x] 2.1 Define StorageAdapter interface in `src/storage/storage-adapter.ts`
+    - All methods as defined in the design document
+    - _Requirements: 5.1, 5.2_
+  - [x] 2.2 Implement DexieAdapter in `src/storage/dexie-adapter.ts`
+    - Create Dexie database with schema version 1
+    - Implement all StorageAdapter methods using Dexie queries
+    - Implement write verification via read-after-write
+    - Enforce unique workout day names on addWorkoutDay and updateWorkoutDay
+    - Return workout days sorted alphabetically
+    - _Requirements: 5.1, 5.3, 1.2, 1.3, 1.4, 1.6_
+  - [x] 2.3 Implement LocalStorageAdapter in `src/storage/local-storage-adapter.ts`
+    - Serialize/deserialize JSON under namespaced keys (gym-tracker:*)
+    - Implement all StorageAdapter methods
+    - _Requirements: 5.2_
+  - [x] 2.4 Implement storage factory in `src/storage/storage-factory.ts`
+    - Detect IndexedDB availability, return DexieAdapter or LocalStorageAdapter
+    - _Requirements: 5.2_
+  - [x] 2.5 Create in-memory test storage in `src/__tests__/helpers/test-storage.ts`
+    - Implement StorageAdapter interface with in-memory arrays for test isolation
+    - _Requirements: N/A (test infrastructure)_
+  - [ ]* 2.6 Write property tests for storage round-trip
+    - **Property 1: Storage round-trip**
+    - **Validates: Requirements 1.2, 4.5, 5.3, 5.4**
+  - [ ]* 2.7 Write property tests for workout day CRUD
+    - **Property 2: Duplicate workout day rejection (create and rename)**
+    - **Validates: Requirements 1.3, 1.6**
+  - [ ]* 2.8 Write property test for workout day ordering
+    - **Property 3: Workout day alphabetical ordering**
+    - **Validates: Requirements 1.4**
+  - [ ]* 2.9 Write property test for workout day deletion
+    - **Property 4: Workout day deletion retains logs**
+    - **Validates: Requirements 1.7**
+
+- [x] 3. Checkpoint - Storage layer
+  - Ensure all tests pass, ask the user if questions arise.
+
+- [x] 4. Workout service and set logging
+  - [x] 4.1 Implement WorkoutService in `src/workout/workout-service.ts`
+    - startWorkout: create WorkoutLog with current date
+    - addSetToWorkout: validate input, record set, update ExerciseDayAssociation frequency
+    - updateSet: update weight/reps/notes while preserving identity fields
+    - deleteSet: remove set from storage
+    - completeWorkout: set completedAt timestamp
+    - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 2.3_
+  - [ ]* 4.2 Write property tests for set logging
+    - **Property 10: Set recording completeness**
+    - **Validates: Requirements 4.1, 4.2, 4.3**
+  - [ ]* 4.3 Write property test for workout log date
+    - **Property 11: Workout log date association**
+    - **Validates: Requirements 4.4**
+  - [ ]* 4.4 Write property test for set editing
+    - **Property 12: Set editing preserves identity**
+    - **Validates: Requirements 4.6**
+  - [ ]* 4.5 Write property test for set deletion
+    - **Property 13: Set deletion reduces count**
+    - **Validates: Requirements 4.7**
+
+- [x] 5. Suggestion engine
+  - [x] 5.1 Implement SuggestionEngine in `src/workout/suggestion-engine.ts`
+    - getExerciseSuggestions: query associations, sort by frequency descending
+    - getWeightRepSuggestion: find most recent log, return all sets with date
+    - searchExercises: case-insensitive substring filter
+    - _Requirements: 2.1, 2.2, 2.5, 3.1, 3.4, 3.5_
+  - [ ]* 5.2 Write property tests for exercise suggestions
+    - **Property 5: Exercise suggestions ordered by frequency**
+    - **Validates: Requirements 2.1**
+  - [ ]* 5.3 Write property test for exercise-day association
+    - **Property 6: Exercise-day association from usage**
+    - **Validates: Requirements 2.3**
+  - [ ]* 5.4 Write property test for exercise search
+    - **Property 7: Exercise search case-insensitive substring**
+    - **Validates: Requirements 2.5**
+  - [ ]* 5.5 Write property test for weight/rep suggestions
+    - **Property 8: Weight/rep suggestion from most recent log**
+    - **Validates: Requirements 3.1, 3.4**
+  - [ ]* 5.6 Write property test for multi-set suggestions
+    - **Property 9: Multi-set suggestions**
+    - **Validates: Requirements 3.5**
+
+- [x] 6. Checkpoint - Workout and suggestions
+  - Ensure all tests pass, ask the user if questions arise.
+
+- [x] 7. History service
+  - [x] 7.1 Implement HistoryService in `src/history/history-service.ts`
+    - getHistory: return logs sorted by date descending
+    - filterByWorkoutDay: filter logs by workoutDayId
+    - filterByExercise: filter logs that contain sets for a given exercise
+    - _Requirements: 8.1, 8.2, 8.3, 8.4, 8.5_
+  - [x] 7.2 Write property test for history sorting
+    - **Property 15: History sorted descending by date**
+    - **Validates: Requirements 8.1**
+  - [ ]* 7.3 Write property test for history filtering
+    - **Property 16: History filtering correctness**
+    - **Validates: Requirements 8.3, 8.4**
+
+- [x] 8. Export and import
+  - [x] 8.1 Implement export service in `src/data-transfer/export-service.ts`
+    - exportAll: gather all entities, wrap in ExportData with schemaVersion
+    - exportDateRange: filter logs by date range, include related entities
+    - generateFilename: produce `gym-tracker-export-YYYY-MM-DD.json`
+    - _Requirements: 9.1, 9.2, 9.3, 9.4, 9.5, 9.6_
+  - [x] 8.2 Implement import service in `src/data-transfer/import-service.ts`
+    - validateImportFile: check JSON validity, schemaVersion presence and recognition
+    - importFromFile: parse, validate, merge by id (skip duplicates), return ImportResult with counts
+    - _Requirements: 10.1, 10.2, 10.3, 10.4, 10.5_
+  - [ ]* 8.3 Write property tests for export
+    - **Property 17: Export completeness**
+    - **Validates: Requirements 9.1**
+  - [ ]* 8.4 Write property test for export format
+    - **Property 18: Export format and filename**
+    - **Validates: Requirements 9.2, 9.5**
+  - [ ]* 8.5 Write property test for date range export
+    - **Property 19: Date range export filtering**
+    - **Validates: Requirements 9.4**
+  - [ ]* 8.6 Write property test for import validation
+    - **Property 20: Import validation rejects invalid files**
+    - **Validates: Requirements 10.2, 10.3**
+  - [ ]* 8.7 Write property test for import idempotence
+    - **Property 21: Import merge idempotence**
+    - **Validates: Requirements 10.4**
+  - [ ]* 8.8 Write property test for import count accuracy
+    - **Property 22: Import record count accuracy**
+    - **Validates: Requirements 10.5**
+  - [ ]* 8.9 Write property test for export/import round-trip
+    - **Property 23: Export/import round-trip**
+    - **Validates: Requirements 10.6**
+
+- [x] 9. Checkpoint - Data transfer
+  - Ensure all tests pass, ask the user if questions arise.
+
+- [x] 10. Backup scheduler
+  - [x] 10.1 Implement BackupScheduler in `src/data-transfer/backup-scheduler.ts`
+    - Store schedule preference and last backup timestamp in LocalStorage
+    - isBackupOverdue: check if last backup > 7 days ago
+    - triggerBackup: delegate to export service, update last backup timestamp
+    - _Requirements: 5.6, 5.7, 5.8, 5.9_
+
+- [x] 11. UI layer - Core pages
+  - [x] 11.1 Set up React Router and App shell in `src/ui/App.tsx`
+    - Install CSS approach (CSS Modules or Tailwind CSS) and configure
+    - Configure routes: /workout-days, /workout/:dayId, /history, /settings
+    - Add bottom navigation bar for mobile
+    - Set viewport meta to prevent zoom on inputs
+    - Add global CSS reset and base responsive styles (min tap target 44x44px)
+    - _Requirements: 6.1, 6.2, 6.3_
+  - [x] 11.2 Implement WorkoutDaysPage in `src/ui/pages/WorkoutDaysPage.tsx`
+    - List all workout days (alphabetical)
+    - Create new workout day with name input and validation
+    - Edit and delete workout days with confirmation
+    - Touch-friendly tap targets (44x44px minimum)
+    - _Requirements: 1.1, 1.3, 1.4, 1.5, 1.6, 6.2_
+  - [x] 11.3 Implement ExercisePicker component in `src/ui/components/ExercisePicker.tsx`
+    - Display exercise suggestions for selected workout day
+    - Search/filter exercises by name
+    - Add custom exercise option
+    - Empty state when no history exists
+    - _Requirements: 2.1, 2.4, 2.5, 2.6_
+  - [x] 11.4 Implement SuggestionCard component in `src/ui/components/SuggestionCard.tsx`
+    - Display weight/rep suggestions from previous workout
+    - Show previous workout date
+    - Show each set's suggestion individually
+    - Empty state for exercises with no history
+    - _Requirements: 3.1, 3.2, 3.4, 3.5_
+  - [x] 11.5 Implement SetLogger component in `src/ui/components/SetLogger.tsx`
+    - Input fields for weight level and rep count with validation
+    - Optional notes field
+    - Add set, edit set, delete set actions
+    - Display set number automatically
+    - _Requirements: 4.1, 4.2, 4.3, 4.6, 4.7, 4.8_
+  - [x] 11.6 Implement ActiveWorkoutPage in `src/ui/pages/ActiveWorkoutPage.tsx`
+    - Wire ExercisePicker, SuggestionCard, and SetLogger together
+    - Start workout on page load, complete on exit
+    - Persist sets immediately on add/edit
+    - _Requirements: 4.4, 4.5_
+
+- [x] 12. Checkpoint - Core UI
+  - Ensure all tests pass, ask the user if questions arise.
+
+- [x] 13. UI layer - History and settings
+  - [x] 13.1 Implement HistoryPage in `src/ui/pages/HistoryPage.tsx`
+    - Display workout logs in descending date order
+    - Show date, exercises, sets, reps, weight levels for each log
+    - Filter by workout day category and exercise name
+    - View set notes on tap/expand
+    - Empty state message when no logs exist
+    - _Requirements: 8.1, 8.2, 8.3, 8.4, 8.5, 8.6_
+  - [x] 13.2 Implement SettingsPage in `src/ui/pages/SettingsPage.tsx`
+    - Backup schedule configuration (daily/weekly/after-workout/disabled)
+    - Display last backup date/time
+    - Show backup overdue warning
+    - Manual export button (all data or date range)
+    - Import button with file picker and validation feedback
+    - Storage usage indicator with 90% warning
+    - _Requirements: 5.5, 5.6, 5.8, 5.9, 9.1, 9.4, 10.1_
+
+- [x] 14. PWA and offline support
+  - [x] 14.1 Configure vite-plugin-pwa and Service Worker in `src/service-worker.ts`
+    - Install `vite-plugin-pwa` and configure in `vite.config.ts`
+    - Cache all static assets with Workbox precaching
+    - Configure runtime caching strategy
+    - _Requirements: 7.1, 7.2_
+  - [x] 14.2 Add PWA manifest and mobile optimizations
+    - Create `manifest.json` with app name, icons, theme color
+    - Ensure responsive CSS with portrait/landscape support
+    - Verify 44x44px minimum tap targets across all interactive elements
+    - _Requirements: 6.1, 6.2, 6.4, 7.3, 7.4, 7.5_
+
+- [ ] 15. Cloud storage integration (optional)
+  - [~] 15.1 Implement encryption utilities in `src/cloud/encryption.ts`
+    - Encrypt Backup_File data using Web Crypto API (AES-GCM)
+    - Decrypt encrypted data back to original
+    - _Requirements: 11.3_
+  - [ ]* 15.2 Write property test for encryption round-trip
+    - **Property 24: Cloud backup encryption round-trip**
+    - **Validates: Requirements 11.3**
+  - [~] 15.3 Implement CloudConnector in `src/cloud/cloud-connector.ts`
+    - Connect/disconnect to cloud providers
+    - Upload encrypted backup, download latest backup
+    - Check for newer backups on app load
+    - _Requirements: 11.1, 11.2, 11.4, 11.5, 11.6_
+  - [~] 15.4 Add cloud settings UI to SettingsPage
+    - Cloud provider selection and connect/disconnect
+    - Display connection status
+    - _Requirements: 11.1, 11.5_
+
+- [x] 16. Final checkpoint
+  - Ensure all tests pass, ask the user if questions arise.
+
+## Notes
+
+- Tasks marked with `*` are optional and can be skipped for faster MVP
+- Each task references specific requirements for traceability
+- Checkpoints ensure incremental validation
+- Property tests validate universal correctness properties
+- Unit tests validate specific examples and edge cases

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <rect width="192" height="192" rx="32" fill="#007aff"/>
+  <g transform="translate(96,96)">
+    <!-- Barbell -->
+    <rect x="-60" y="-6" width="120" height="12" rx="6" fill="#fff"/>
+    <!-- Left weight plate -->
+    <rect x="-70" y="-28" width="20" height="56" rx="4" fill="#fff"/>
+    <!-- Right weight plate -->
+    <rect x="50" y="-28" width="20" height="56" rx="4" fill="#fff"/>
+    <!-- Left end cap -->
+    <rect x="-80" y="-16" width="14" height="32" rx="3" fill="#fff" opacity="0.8"/>
+    <!-- Right end cap -->
+    <rect x="66" y="-16" width="14" height="32" rx="3" fill="#fff" opacity="0.8"/>
+  </g>
+</svg>

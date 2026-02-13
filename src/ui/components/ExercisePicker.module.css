@@ -1,0 +1,169 @@
+.picker {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Search input */
+.searchInput {
+  width: 100%;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid #d1d1d6;
+  border-radius: 8px;
+  font-size: 16px;
+  background: #fff;
+  min-height: 44px;
+  outline: none;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+
+.searchInput:focus {
+  border-color: #007aff;
+  box-shadow: 0 0 0 2px rgba(0, 122, 255, 0.15);
+}
+
+/* Suggestion list */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.exerciseBtn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.625rem 0.75rem;
+  background: #fff;
+  border: 1px solid #e5e5ea;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  color: #1a1a2e;
+  text-align: left;
+  transition: background 0.15s;
+  cursor: pointer;
+}
+
+.exerciseBtn:active {
+  background: #f0f0f5;
+}
+
+.exerciseName {
+  font-weight: 500;
+}
+
+.frequency {
+  font-size: 0.8rem;
+  color: #8e8e93;
+  flex-shrink: 0;
+  margin-left: 0.5rem;
+}
+
+/* Add custom exercise section */
+.addSection {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.addInput {
+  flex: 1;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid #d1d1d6;
+  border-radius: 8px;
+  font-size: 16px;
+  background: #fff;
+  min-height: 44px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.addInput:focus {
+  border-color: #007aff;
+  box-shadow: 0 0 0 2px rgba(0, 122, 255, 0.15);
+}
+
+.addInput.inputError {
+  border-color: #ff3b30;
+}
+
+.addBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 1rem;
+  background: #34c759;
+  color: #fff;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+
+.addBtn:active {
+  background: #2da44e;
+}
+
+/* Error message */
+.errorMsg {
+  color: #ff3b30;
+  font-size: 0.85rem;
+}
+
+/* Empty state */
+.emptyState {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: #8e8e93;
+}
+
+.emptyIcon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.emptyText {
+  font-size: 0.9rem;
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  .searchInput {
+    background: #2c2c2e;
+    border-color: #48484a;
+    color: #f5f5f7;
+  }
+
+  .searchInput:focus {
+    border-color: #0a84ff;
+    box-shadow: 0 0 0 2px rgba(10, 132, 255, 0.2);
+  }
+
+  .exerciseBtn {
+    background: #2c2c2e;
+    border-color: #3a3a3c;
+    color: #f5f5f7;
+  }
+
+  .exerciseBtn:active {
+    background: #3a3a3c;
+  }
+
+  .addInput {
+    background: #2c2c2e;
+    border-color: #48484a;
+    color: #f5f5f7;
+  }
+
+  .addInput:focus {
+    border-color: #0a84ff;
+    box-shadow: 0 0 0 2px rgba(10, 132, 255, 0.2);
+  }
+}

@@ -1,0 +1,332 @@
+.page {
+  padding: 1rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+  color: #1a1a2e;
+}
+
+/* Section card */
+.section {
+  background: #fff;
+  border-radius: 10px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.sectionTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin-bottom: 0.75rem;
+}
+
+/* Backup schedule */
+.scheduleSelect {
+  width: 100%;
+  padding: 0.5rem 0.625rem;
+  border: 1px solid #d1d1d6;
+  border-radius: 8px;
+  font-size: 16px;
+  background: #fff;
+  min-height: 44px;
+  color: #1a1a2e;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238e8e93' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  padding-right: 2rem;
+  transition: border-color 0.2s;
+}
+
+.scheduleSelect:focus {
+  border-color: #007aff;
+  box-shadow: 0 0 0 2px rgba(0, 122, 255, 0.15);
+}
+
+/* Last backup info */
+.backupInfo {
+  font-size: 0.9rem;
+  color: #636366;
+}
+
+.backupDate {
+  font-weight: 500;
+  color: #1a1a2e;
+}
+
+.overdueWarning {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: #fff3cd;
+  border: 1px solid #ffc107;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: #856404;
+}
+
+/* Storage usage */
+.storageRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  color: #636366;
+}
+
+.progressBarTrack {
+  width: 100%;
+  height: 8px;
+  background: #e5e5ea;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progressBarFill {
+  height: 100%;
+  background: #34c759;
+  border-radius: 4px;
+  transition: width 0.3s;
+}
+
+.progressBarFillWarning {
+  composes: progressBarFill;
+  background: #ff9500;
+}
+
+.progressBarFillCritical {
+  composes: progressBarFill;
+  background: #ff3b30;
+}
+
+.storageWarning {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: #fff3cd;
+  border: 1px solid #ffc107;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: #856404;
+}
+
+/* Export section */
+.exportRow {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.btnPrimary {
+  composes: btn;
+  background: #007aff;
+  color: #fff;
+}
+
+.btnPrimary:active {
+  background: #0062cc;
+}
+
+.btnPrimary:disabled {
+  background: #a0c4ff;
+  cursor: not-allowed;
+}
+
+.btnSecondary {
+  composes: btn;
+  background: #e5e5ea;
+  color: #1a1a2e;
+}
+
+.btnSecondary:active {
+  background: #d1d1d6;
+}
+
+.btnSecondary:disabled {
+  background: #f0f0f5;
+  color: #8e8e93;
+  cursor: not-allowed;
+}
+
+.dateRangeRow {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.dateInput {
+  flex: 1;
+  min-width: 120px;
+  padding: 0.5rem 0.625rem;
+  border: 1px solid #d1d1d6;
+  border-radius: 8px;
+  font-size: 16px;
+  background: #fff;
+  min-height: 44px;
+  color: #1a1a2e;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.dateInput:focus {
+  border-color: #007aff;
+  box-shadow: 0 0 0 2px rgba(0, 122, 255, 0.15);
+}
+
+/* Import section */
+.fileInputWrapper {
+  margin-bottom: 0.75rem;
+}
+
+.fileInput {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem;
+  font-size: 0.9rem;
+  color: #636366;
+}
+
+.fileInput::file-selector-button {
+  min-height: 36px;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid #d1d1d6;
+  border-radius: 6px;
+  background: #f0f0f5;
+  color: #1a1a2e;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-right: 0.75rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.fileInput::file-selector-button:active {
+  background: #e5e5ea;
+}
+
+/* Feedback messages */
+.successMsg {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.5rem 0.75rem;
+  background: #d4edda;
+  border: 1px solid #34c759;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: #155724;
+  margin-top: 0.5rem;
+}
+
+.errorMsg {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.5rem 0.75rem;
+  background: #f8d7da;
+  border: 1px solid #ff3b30;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: #721c24;
+  margin-top: 0.5rem;
+}
+
+.infoMsg {
+  font-size: 0.85rem;
+  color: #636366;
+  margin-top: 0.5rem;
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  .title {
+    color: #f5f5f7;
+  }
+
+  .section {
+    background: #2c2c2e;
+    box-shadow: none;
+  }
+
+  .sectionTitle {
+    color: #f5f5f7;
+  }
+
+  .scheduleSelect {
+    background-color: #2c2c2e;
+    border-color: #48484a;
+    color: #f5f5f7;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23aeaeb2' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  }
+
+  .backupDate {
+    color: #f5f5f7;
+  }
+
+  .backupInfo {
+    color: #aeaeb2;
+  }
+
+  .storageRow {
+    color: #aeaeb2;
+  }
+
+  .progressBarTrack {
+    background: #48484a;
+  }
+
+  .dateInput {
+    background: #2c2c2e;
+    border-color: #48484a;
+    color: #f5f5f7;
+  }
+
+  .btnSecondary {
+    background: #48484a;
+    color: #f5f5f7;
+  }
+
+  .fileInput {
+    color: #aeaeb2;
+  }
+
+  .fileInput::file-selector-button {
+    background: #48484a;
+    border-color: #636366;
+    color: #f5f5f7;
+  }
+
+  .infoMsg {
+    color: #aeaeb2;
+  }
+}

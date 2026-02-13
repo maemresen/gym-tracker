@@ -1,0 +1,89 @@
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-main {
+  flex: 1;
+  padding-bottom: 64px; /* space for bottom nav */
+  overflow-y: auto;
+}
+
+/* Bottom navigation bar */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  height: 64px;
+  background-color: #ffffff;
+  border-top: 1px solid #e0e0e0;
+  z-index: 100;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px 12px;
+  color: #8e8e93;
+  transition: color 0.2s;
+  text-decoration: none;
+}
+
+.nav-item.active {
+  color: #007aff;
+}
+
+.nav-icon {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.nav-label {
+  font-size: 0.7rem;
+  margin-top: 2px;
+}
+
+/* Responsive: landscape adjustments */
+@media (orientation: landscape) and (max-height: 500px) {
+  .bottom-nav {
+    height: 48px;
+  }
+
+  .app-main {
+    padding-bottom: 48px;
+  }
+
+  .nav-icon {
+    font-size: 1.1rem;
+  }
+
+  .nav-label {
+    font-size: 0.6rem;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .bottom-nav {
+    background-color: #1c1c1e;
+    border-top-color: #38383a;
+  }
+
+  .nav-item {
+    color: #8e8e93;
+  }
+
+  .nav-item.active {
+    color: #0a84ff;
+  }
+}
